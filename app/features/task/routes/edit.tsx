@@ -15,7 +15,9 @@ export default function Edit() {
   }
   return (
     <main className="space-y-4">
-      <NavLink to="/">Back</NavLink>
+      <NavLink className="underline" to="/">
+        Back
+      </NavLink>
       <h1 className="text-2xl">Edit Task</h1>
       <TaskForm task={task} />
     </main>

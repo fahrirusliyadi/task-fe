@@ -20,14 +20,13 @@ export const TaskForm = ({ task }: TaskFormProps) => {
           });
           return;
         }
-
         throw new Error(`Failed to ${task ? 'update' : 'submit'} task`);
       }
 
       alert(`Task ${task ? 'updated' : 'submitted'} successfully`);
       navigate('/');
     } catch (error) {
-      console.error(`Error ${task ? 'updating' : 'submitting'} task:`, error);
+      console.warn(error);
       alert(`Error ${task ? 'updating' : 'submitting'} task`);
     }
   };
@@ -107,7 +106,7 @@ export const TaskForm = ({ task }: TaskFormProps) => {
           </p>
         )}
       </div>
-      <button type="submit" className="bg-blue-500 text-white px-2">
+      <button type="submit" className="bg-black text-white px-2">
         {task ? 'Update' : 'Submit'}
       </button>
     </form>

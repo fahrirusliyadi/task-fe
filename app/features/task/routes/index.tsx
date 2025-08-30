@@ -13,7 +13,9 @@ export default function Index() {
   return (
     <main className="space-y-8">
       <div>
-        <NavLink to="/tasks/create">Create Task</NavLink>
+        <NavLink className="underline" to="/tasks/create">
+          Create Task
+        </NavLink>
       </div>
       <TaskList />
     </main>
