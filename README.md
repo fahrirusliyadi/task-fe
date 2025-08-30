@@ -1,78 +1,54 @@
-# Task Management Application
+# Task Frontend
 
-A modern task management application built with React and React Router.
+The frontend application for the task management application, built with React Router and TypeScript.
 
-## Getting Started
+## Setup Instructions
+
+Follow these steps to set up and run the frontend application locally.
+
+### Prerequisites
+
+- Node.js (v18 or higher)
+- pnpm (package manager)
 
 ### Installation
 
-Install the dependencies:
+1.  Navigate to the `task-fe` directory:
+    ```bash
+    cd task-fe
+    ```
+2.  Install dependencies:
+    ```bash
+    pnpm install
+    ```
 
+### Environment Variables
+
+Create a `.env` file in the `task-fe` directory by copying `.env.example`:
 ```bash
-pnpm install
+cp .env.example .env
+```
+Update the `VITE_API_BASE_URL` in the `.env` file if your backend API is running on a different address. Example:
+```
+VITE_API_BASE_URL=http://localhost:3000
 ```
 
-### Development
+### Running the Frontend
 
-Start the development server with HMR:
+-   **Development Mode (with hot-reloading):**
+    ```bash
+    pnpm run dev
+    ```
+    The frontend will typically be available at `http://localhost:5173` (or another port if 5173 is in use).
 
-```bash
-pnpm run dev
-```
+-   **Production Mode (build and start):**
+    ```bash
+    pnpm run build
+    pnpm start
+    ```
 
-Your application will be available at `http://localhost:5173`.
+## Assumptions and Design Decisions
 
-## Building for Production
-
-Create a production build:
-
-```bash
-pnpm run build
-```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-```
-
-Run the container:
-
-```bash
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `pnpm run build`
-
-```
-├── package.json
-├── pnpm-lock.yaml
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+-   **Frontend Framework:** React Router is used for the frontend application.
+-   **Backend API:** Assumes the backend API (`task-api`) is running and accessible at `http://localhost:3000`.
+-   **API Interaction:** Uses `swr` for data fetching and caching.
