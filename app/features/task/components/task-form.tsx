@@ -1,6 +1,7 @@
 import { useForm } from 'react-hook-form';
 import { createTask, updateTask } from '../api';
 import { useNavigate } from 'react-router';
+import { useState } from 'react';
 
 interface TaskFormProps {
   task?: Task;
@@ -8,10 +9,14 @@ interface TaskFormProps {
 
 export const TaskForm = ({ task }: TaskFormProps) => {
   const navigate = useNavigate();
+  const [submitting, setSubmitting] = useState(false);
 
   const onSubmit = async (data: any) => {
     try {
-      const response = task ? await updateTask(task.id, data) : await createTask(data);
+      setSubmitting(true);
+      const response = task
+        ? await updateTask(task.id, data)
+        : await createTask(data);
 
       if (response.status === 'error') {
         if (response.errors) {
@@ -28,6 +33,8 @@ export const TaskForm = ({ task }: TaskFormProps) => {
     } catch (error) {
       console.warn(error);
       alert(`Error ${task ? 'updating' : 'submitting'} task`);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -54,11 +61,9 @@ export const TaskForm = ({ task }: TaskFormProps) => {
           type="text"
           id="title"
           name="title"
-          className="mt-1 block w-full border border-gray-300 "
+          className="input"
         />
-        {errors.title && (
-          <p className="text-red-500 text-xs italic">{errors.title.message}</p>
-        )}
+        {errors.title && <p className="input__error">{errors.title.message}</p>}
       </div>
       <div>
         <label htmlFor="description">Description</label>
@@ -67,12 +72,10 @@ export const TaskForm = ({ task }: TaskFormProps) => {
           id="description"
           name="description"
           rows={3}
-          className="mt-1 block w-full border border-gray-300 "
+          className="input"
         />
         {errors.description && (
-          <p className="text-red-500 text-xs italic">
-            {errors.description.message}
-          </p>
+          <p className="input__error">{errors.description.message}</p>
         )}
       </div>
       <div>
@@ -81,14 +84,14 @@ export const TaskForm = ({ task }: TaskFormProps) => {
           {...register('status')}
           id="status"
           name="status"
-          className="mt-1 block w-full border border-gray-300 "
+          className="input"
         >
           <option value="pending">Pending</option>
           <option value="in_progress">In Progress</option>
           <option value="completed">Completed</option>
         </select>
         {errors.status && (
-          <p className="text-red-500 text-xs italic">{errors.status.message}</p>
+          <p className="input__error">{errors.status.message}</p>
         )}
       </div>
       <div>
@@ -98,16 +101,18 @@ export const TaskForm = ({ task }: TaskFormProps) => {
           type="date"
           id="due_date"
           name="due_date"
-          className="mt-1 block w-full border border-gray-300 "
+          className="input"
         />
         {errors.due_date && (
-          <p className="text-red-500 text-xs italic">
-            {errors.due_date.message}
-          </p>
+          <p className="input__error">{errors.due_date.message}</p>
         )}
       </div>
-      <button type="submit" className="bg-black text-white px-2">
-        {task ? 'Update' : 'Submit'}
+      <button
+        type="submit"
+        className="bg-black text-white px-2"
+        disabled={submitting}
+      >
+        {submitting ? 'Submitting...' : task ? 'Update' : 'Submit'}
       </button>
     </form>
   );

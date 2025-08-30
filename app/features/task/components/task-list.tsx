@@ -2,9 +2,15 @@ import { deleteTask } from '../api';
 import { useTasks } from '../hooks/use-tasks';
 import { NavLink } from 'react-router';
 import { mutate } from 'swr';
+import { useState } from 'react';
 
 export const TaskList = () => {
-  const { data, error, isLoading } = useTasks();
+  const [selectedStatus, setSelectedStatus] = useState<string>('all');
+  const [selectedDueDate, setSelectedDueDate] = useState<string>('all');
+  const { data, error, isLoading } = useTasks({
+    status: selectedStatus,
+    due_date: selectedDueDate === 'all' ? undefined : selectedDueDate,
+  });
 
   const handleDelete = async (id: number) => {
     if (window.confirm('Are you sure you want to delete this task?')) {
@@ -23,37 +29,77 @@ export const TaskList = () => {
   if (error) return <p>Failed to load</p>;
 
   return (
-    <table className="w-full">
-      <thead>
-        <tr>
-          <th className="text-left">Title</th>
-          <th className="text-left">Status</th>
-          <th className="text-left">Description</th>
-          <th className="text-left">Due Date</th>
-          <th className="text-left">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        {data?.map((task) => (
-          <tr className="border-t border-gray-300" key={task.id}>
-            <td>{task.title}</td>
-            <td>{task.status}</td>
-            <td>{task.description}</td>
-            <td>{task.due_date?.split('T')[0]}</td>
-            <td className="space-x-2">
-              <NavLink className="underline" to={`/tasks/${task.id}/edit`}>
-                Edit
-              </NavLink>
-              <button
-                className="underline"
-                onClick={() => handleDelete(task.id)}
-              >
-                Delete
-              </button>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-4">
+        <div className="flex gap-4">
+          <label htmlFor="status-filter" className="text-nowrap">
+            Filter by status:
+          </label>
+          <select
+            id="status-filter"
+            value={selectedStatus}
+            onChange={(e) => setSelectedStatus(e.target.value)}
+            className="input"
+          >
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div className="flex gap-4">
+          <label htmlFor="due-date-filter" className="text-nowrap">
+            Filter by due date:
+          </label>
+          <select
+            id="due-date-filter"
+            value={selectedDueDate}
+            onChange={(e) => setSelectedDueDate(e.target.value)}
+            className="input"
+          >
+            <option value="all">All</option>
+            <option value="today">Today</option>
+            <option value="tomorrow">Tomorrow</option>
+            <option value="older">Older</option>
+          </select>
+        </div>
+      </div>
+      {data?.length === 0 ? (
+        <p>No tasks found</p>
+      ) : (
+        <table className="w-full">
+          <thead>
+            <tr>
+              <th className="text-left">Title</th>
+              <th className="text-left">Status</th>
+              <th className="text-left">Description</th>
+              <th className="text-left">Due Date</th>
+              <th className="text-left">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data?.map((task) => (
+              <tr className="border-t border-gray-300" key={task.id}>
+                <td>{task.title}</td>
+                <td>{task.status}</td>
+                <td>{task.description}</td>
+                <td>{task.due_date?.split('T')[0]}</td>
+                <td className="space-x-2">
+                  <NavLink className="underline" to={`/tasks/${task.id}/edit`}>
+                    Edit
+                  </NavLink>
+                  <button
+                    className="underline"
+                    onClick={() => handleDelete(task.id)}
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
   );
 };
