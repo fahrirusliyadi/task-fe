@@ -1,3 +1,7 @@
+/**
+ * Root component for the application.
+ * @module root
+ */
 import {
   isRouteErrorResponse,
   Links,
@@ -10,6 +14,10 @@ import {
 import type { Route } from "./+types/root";
 import "./app.css";
 
+/**
+ * Function to define links for the application.
+ * @returns {Array} Array of link objects.
+ */
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
@@ -23,6 +31,12 @@ export const links: Route.LinksFunction = () => [
   },
 ];
 
+/**
+ * Layout component for the application.
+ * @param {Object} props - Component props.
+ * @param {React.ReactNode} props.children - Child components.
+ * @returns {JSX.Element} Layout component.
+ */
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -41,10 +55,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * App component.
+ * @returns {JSX.Element} App component.
+ */
 export default function App() {
   return <Outlet />;
 }
 
+/**
+ * Error boundary component for the application.
+ * @param {Object} props - Component props.
+ * @param {Error} props.error - Error object.
+ * @returns {JSX.Element} Error boundary component.
+ */
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   let message = "Oops!";
   let details = "An unexpected error occurred.";

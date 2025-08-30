@@ -1,3 +1,7 @@
+/**
+ * Route configuration for the application.
+ * @module routes
+ */
 import {
   type RouteConfig,
   index,
@@ -5,6 +9,10 @@ import {
   route,
 } from '@react-router/dev/routes';
 
+/**
+ * Default route configuration for the application.
+ * @type {RouteConfig}
+ */
 export default [
   layout('layout/main-layout.tsx', [
     index('features/task/routes/index.tsx'),

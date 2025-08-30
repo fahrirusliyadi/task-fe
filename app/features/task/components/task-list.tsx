@@ -4,6 +4,11 @@ import { NavLink } from 'react-router';
 import { mutate } from 'swr';
 import { useState } from 'react';
 
+/**
+ * TaskList component for displaying a list of tasks.
+ * @module features/task/components/task-list
+ * @returns {JSX.Element} The rendered task list component.
+ */
 export const TaskList = () => {
   const [selectedStatus, setSelectedStatus] = useState<string>('all');
   const [selectedDueDate, setSelectedDueDate] = useState<string>('all');
@@ -15,6 +20,10 @@ export const TaskList = () => {
     pageSize: 10,
   });
 
+  /**
+   * Handles the deletion of a task.
+   * @param {number} id - The ID of the task to delete.
+   */
   const handleDelete = async (id: number) => {
     if (window.confirm('Are you sure you want to delete this task?')) {
       try {
@@ -31,6 +40,10 @@ export const TaskList = () => {
   if (isLoading) return <p>Loading...</p>;
   if (error) return <p>Failed to load</p>;
 
+  /**
+   * Renders the task list component.
+   * @returns {JSX.Element} The rendered task list component.
+   */
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-4">

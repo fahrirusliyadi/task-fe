@@ -7,10 +7,21 @@ interface TaskFormProps {
   task?: Task;
 }
 
+/**
+ * TaskForm component for creating and updating tasks.
+ * @module features/task/components/task-form
+ * @param {TaskFormProps} props - The component props.
+ * @param {Task} [props.task] - The task to edit.
+ * @returns {JSX.Element} The rendered task form component.
+ */
 export const TaskForm = ({ task }: TaskFormProps) => {
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
 
+  /**
+   * Handles the form submission.
+   * @param {any} data - The form data.
+   */
   const onSubmit = async (data: any) => {
     try {
       setSubmitting(true);
@@ -52,6 +63,10 @@ export const TaskForm = ({ task }: TaskFormProps) => {
     },
   });
 
+  /**
+   * Renders the task form component.
+   * @returns {JSX.Element} The rendered task form component.
+   */
   return (
     <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
       <div>
