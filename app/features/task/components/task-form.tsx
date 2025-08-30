@@ -109,7 +109,7 @@ export const TaskForm = ({ task }: TaskFormProps) => {
       </div>
       <button
         type="submit"
-        className="bg-black text-white px-2"
+        className="button"
         disabled={submitting}
       >
         {submitting ? 'Submitting...' : task ? 'Update' : 'Submit'}

@@ -1,7 +1,12 @@
 import useSWR from 'swr';
 import { type ApiResponse, fetcher } from '~/utils/api';
 
-export const useTasks = (params?: { status?: string; due_date?: string }) => {
+export const useTasks = (params?: {
+  status?: string;
+  due_date?: string;
+  page?: number;
+  pageSize?: number;
+}) => {
   const queryParams = new URLSearchParams();
   if (params?.status && params.status !== 'all') {
     queryParams.append('status', params.status);
@@ -9,14 +14,19 @@ export const useTasks = (params?: { status?: string; due_date?: string }) => {
   if (params?.due_date) {
     queryParams.append('due_date', params.due_date);
   }
-  const url = queryParams.toString() ? `/api/tasks?${queryParams.toString()}` : '/api/tasks';
-  const { data, error, isLoading } = useSWR<ApiResponse<Task[]>>(
-    url,
-    fetcher
-  );
+  if (params?.page) {
+    queryParams.append('page', params.page.toString());
+  }
+  if (params?.pageSize) {
+    queryParams.append('pageSize', params.pageSize.toString());
+  }
+
+  const url = `/api/tasks?${queryParams.toString()}`;
+  const { data, error, isLoading } = useSWR<ApiResponse<Task[]>>(url, fetcher);
 
   return {
     data: data?.data,
+    pagination: data?.pagination,
     error,
     isLoading,
   };

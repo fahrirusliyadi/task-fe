@@ -4,6 +4,11 @@ export interface ApiResponse<T> {
   status: string;
   message: string;
   data: T;
+  pagination?: {
+    total: number;
+    page: number;
+    pageSize: number;
+  };
 }
 
 export const fetcher = async (url: string) => {

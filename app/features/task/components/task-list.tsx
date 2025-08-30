@@ -7,9 +7,12 @@ import { useState } from 'react';
 export const TaskList = () => {
   const [selectedStatus, setSelectedStatus] = useState<string>('all');
   const [selectedDueDate, setSelectedDueDate] = useState<string>('all');
-  const { data, error, isLoading } = useTasks({
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const { data, error, isLoading, pagination } = useTasks({
     status: selectedStatus,
     due_date: selectedDueDate === 'all' ? undefined : selectedDueDate,
+    page: currentPage,
+    pageSize: 10,
   });
 
   const handleDelete = async (id: number) => {
@@ -38,7 +41,10 @@ export const TaskList = () => {
           <select
             id="status-filter"
             value={selectedStatus}
-            onChange={(e) => setSelectedStatus(e.target.value)}
+            onChange={(e) => {
+              setSelectedStatus(e.target.value);
+              setCurrentPage(1);
+            }}
             className="input"
           >
             <option value="all">All</option>
@@ -54,7 +60,10 @@ export const TaskList = () => {
           <select
             id="due-date-filter"
             value={selectedDueDate}
-            onChange={(e) => setSelectedDueDate(e.target.value)}
+            onChange={(e) => {
+              setSelectedDueDate(e.target.value);
+              setCurrentPage(1);
+            }}
             className="input"
           >
             <option value="all">All</option>
@@ -67,38 +76,82 @@ export const TaskList = () => {
       {data?.length === 0 ? (
         <p>No tasks found</p>
       ) : (
-        <table className="w-full">
-          <thead>
-            <tr>
-              <th className="text-left">Title</th>
-              <th className="text-left">Status</th>
-              <th className="text-left">Description</th>
-              <th className="text-left">Due Date</th>
-              <th className="text-left">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data?.map((task) => (
-              <tr className="border-t border-gray-300" key={task.id}>
-                <td>{task.title}</td>
-                <td>{task.status}</td>
-                <td>{task.description}</td>
-                <td>{task.due_date?.split('T')[0]}</td>
-                <td className="space-x-2">
-                  <NavLink className="underline" to={`/tasks/${task.id}/edit`}>
-                    Edit
-                  </NavLink>
-                  <button
-                    className="underline"
-                    onClick={() => handleDelete(task.id)}
-                  >
-                    Delete
-                  </button>
-                </td>
+        <>
+          <table className="w-full">
+            <thead>
+              <tr>
+                <th className="text-left">Title</th>
+                <th className="text-left">Status</th>
+                <th className="text-left">Description</th>
+                <th className="text-left">Due Date</th>
+                <th className="text-left">Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {data?.map((task) => (
+                <tr className="border-t border-gray-300" key={task.id}>
+                  <td>{task.title}</td>
+                  <td>{task.status}</td>
+                  <td>{task.description}</td>
+                  <td>{task.due_date?.split('T')[0]}</td>
+                  <td className="space-x-2">
+                    <NavLink
+                      className="underline"
+                      to={`/tasks/${task.id}/edit`}
+                    >
+                      Edit
+                    </NavLink>
+                    <button
+                      className="underline"
+                      onClick={() => handleDelete(task.id)}
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {pagination && (
+            <div className="flex justify-between items-center mt-4">
+              <div>
+                Showing{' '}
+                {pagination.page * pagination.pageSize -
+                  pagination.pageSize +
+                  1}{' '}
+                to{' '}
+                {Math.min(
+                  pagination.page * pagination.pageSize,
+                  pagination.total
+                )}{' '}
+                of {pagination.total} tasks
+              </div>
+              <div className="flex gap-2">
+                {currentPage > 1 && (
+                  <button
+                    className="button--outline"
+                    onClick={() => setCurrentPage(currentPage - 1)}
+                  >
+                    Previous
+                  </button>
+                )}
+                <span>
+                  Page {currentPage} of{' '}
+                  {Math.ceil(pagination.total / pagination.pageSize)}
+                </span>
+                {currentPage <
+                  Math.ceil(pagination.total / pagination.pageSize) && (
+                  <button
+                    className="button--outline"
+                    onClick={() => setCurrentPage(currentPage + 1)}
+                  >
+                    Next
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
