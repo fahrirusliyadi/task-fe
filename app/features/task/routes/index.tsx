@@ -12,7 +12,9 @@ export function meta({}: Route.MetaArgs) {
 export default function Index() {
   return (
     <main className="space-y-8">
-      <NavLink to="/tasks/create">Create Task</NavLink>
+      <div>
+        <NavLink to="/tasks/create">Create Task</NavLink>
+      </div>
       <TaskList />
     </main>
   );

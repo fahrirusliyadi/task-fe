@@ -1,8 +1,20 @@
 import config from '../../../config';
 
-export const createTask = async (taskData: { title: string; description: string; status: string; dueDate: string | null }) => {
-  const response = await fetch(`${config.apiBaseUrl}/tasks`, {
+export const createTask = async (taskData: Omit<Task, 'id'>) => {
+  const response = await fetch(`${config.apiBaseUrl}/api/tasks`, {
     method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(taskData),
+  });
+  const data = await response.json();
+  return data;
+};
+
+export const updateTask = async (taskId: number, taskData: Omit<Task, 'id'>) => {
+  const response = await fetch(`${config.apiBaseUrl}/api/tasks/${taskId}`, {
+    method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
     },
